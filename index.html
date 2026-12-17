@@ -1,440 +1,335 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>DegreeGuide | Sri Lankan Management Degrees</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore management degrees in Sri Lankan universities, career opportunities, international pathways and professional qualifications.">
+  <title>DegreeGuide | Explore Your Future</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <!-- NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo" onclick="goHome(); return false;">
+        <span class="logo-icon">✦</span> DegreeGuide
+      </a>
 
-    <header class="navbar">
+      <nav class="nav-links">
+        <a href="#" onclick="goHome(); return false;">Home</a>
+        <a href="#universities" onclick="goHome();">Universities</a>
+        <a href="#career-guide" onclick="goHome();">Career Guide</a>
+        <a href="#about" onclick="goHome();">About</a>
+      </nav>
 
-        <div class="logo" onclick="goHome()">
-            <span>🎓</span> DegreeGuide
+      <button class="mobile-menu" id="mobile-menu" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <main id="home-page">
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">YOUR FUTURE STARTS HERE</span>
+        <h1>Find the degree that<br><span>shapes your future.</span></h1>
+        <p>
+          Explore management-related degree programmes in Sri Lankan state
+          universities and discover the career paths they can lead to.
+        </p>
+        <div class="hero-actions">
+          <a href="#degrees" class="primary-btn">Explore Degrees <span>→</span></a>
+          <a href="#career-guide" class="secondary-btn">Explore Career Guide</a>
         </div>
-
-        <nav>
-            <a href="#" onclick="goHome()">Home</a>
-            <a href="#universities">Universities</a>
-            <a href="#about">About</a>
-        </nav>
-
-    </header>
-
-
-    <!-- MAIN WEBSITE CONTENT -->
-
-    <main id="main-content">
-
-        <!-- HERO SECTION -->
-
-        <section class="hero">
-
-            <div class="hero-content">
-
-                <span class="hero-label">
-                    YOUR FUTURE STARTS HERE
-                </span>
-
-                <h1>
-                    Discover Your <span>Future</span><br>
-                    in Management
-                </h1>
-
-                <p>
-                    Explore management degree programmes offered by
-                    selected Sri Lankan state universities.
-                    Find the information you need to make better
-                    decisions about your future.
-                </p>
-
-                <a href="#universities" class="hero-button">
-                    Explore Degrees →
-                </a>
-
-            </div>
-
-            <div class="hero-image">
-                🎓
-            </div>
-
-        </section>
-
-
-        <!-- STATISTICS SECTION -->
-
-        <section class="stats-section">
-
-            <div class="stat-card">
-                <h2>03</h2>
-                <p>Universities</p>
-            </div>
-
-            <div class="stat-card">
-                <h2>27</h2>
-                <p>Programme Entries</p>
-            </div>
-
-            <div class="stat-card">
-                <h2>01</h2>
-                <p>Your Future</p>
-            </div>
-
-        </section>
-
-
-        <!-- UNIVERSITIES SECTION -->
-
-        <section class="section" id="universities">
-
-            <div class="section-heading">
-
-                <span class="section-label">
-                    EXPLORE UNIVERSITIES
-                </span>
-
-                <h2>Choose Your University</h2>
-
-                <p>
-                    Explore management-related programmes
-                    offered by these universities.
-                </p>
-
-            </div>
-
-            <div class="university-grid" id="university-cards">
-            </div>
-
-        </section>
-
-
-        <!-- DEGREE PROGRAMMES SECTION -->
-
-        <section class="section degrees-section" id="degrees">
-
-            <div class="section-heading">
-
-                <span class="section-label">
-                    FIND YOUR DEGREE
-                </span>
-
-                <h2>Explore Degree Programmes</h2>
-
-                <p>
-                    Search and discover programmes that match
-                    your interests.
-                </p>
-
-            </div>
-
-
-            <!-- SEARCH AND FILTER -->
-
-            <div class="search-container">
-
-                <input
-                    type="text"
-                    id="search-input"
-                    placeholder="Search degree or university..."
-                >
-
-                <select id="university-filter">
-
-                    <option value="all">All Universities</option>
-
-                    <option value="colombo">
-                        University of Colombo
-                    </option>
-
-                    <option value="sjp">
-                        University of Sri Jayewardenepura
-                    </option>
-
-                    <option value="kelaniya">
-                        University of Kelaniya
-                    </option>
-
-                </select>
-
-            </div>
-
-
-            <div class="degree-grid" id="degree-grid">
-            </div>
-
-        </section>
-
-
-        <!-- ABOUT SECTION -->
-
-        <section class="section about-section" id="about">
-
-            <div class="section-heading">
-
-                <span class="section-label">
-                    ABOUT DEGREEGUIDE
-                </span>
-
-                <h2>Making Degree Research Easier</h2>
-
-                <p>
-                    DegreeGuide is designed to help students
-                    explore management-related higher education
-                    opportunities in Sri Lanka.
-                </p>
-
-            </div>
-
-            <div class="about-content">
-
-                <div class="about-card">
-                    <h3>🎓 Explore</h3>
-                    <p>
-                        Discover programmes from selected
-                        state universities.
-                    </p>
-                </div>
-
-                <div class="about-card">
-                    <h3>📚 Understand</h3>
-                    <p>
-                        Learn about degree subjects, skills
-                        and possible career paths.
-                    </p>
-                </div>
-
-                <div class="about-card">
-                    <h3>🚀 Plan</h3>
-                    <p>
-                        Use reliable information to explore
-                        your future study options.
-                    </p>
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- DEGREE DETAILS PAGE -->
-
-    <section id="degree-details" style="display: none;">
-
-        <div class="details-container">
-
-            <!-- BACK BUTTON -->
-
-            <button class="back-button" onclick="closeDegree()">
-                ← Back to Degrees
-            </button>
-
-
-            <!-- DEGREE HEADER -->
-
-            <div class="details-hero">
-
-                <span class="section-label">
-                    DEGREE PROGRAMME DETAILS
-                </span>
-
-                <p id="detail-university" class="detail-university">
-                </p>
-
-                <h1 id="detail-title">
-                </h1>
-
-                <p id="detail-intro" class="detail-intro">
-                </p>
-
-            </div>
-
-
-            <!-- QUICK INFORMATION -->
-
-            <div class="detail-info-grid">
-
-                <div class="detail-info-card">
-                    <span>⏳</span>
-                    <h3>Duration</h3>
-                    <p id="detail-duration">
-                        To be verified
-                    </p>
-                </div>
-
-                <div class="detail-info-card">
-                    <span>📖</span>
-                    <h3>Study Structure</h3>
-                    <p id="detail-structure">
-                        To be verified
-                    </p>
-                </div>
-
-                <div class="detail-info-card">
-                    <span>🎯</span>
-                    <h3>Entry Requirements</h3>
-                    <p id="detail-entry">
-                        Check official university information
-                    </p>
-                </div>
-
-            </div>
-
-
-            <!-- OVERVIEW -->
-
-            <div class="detail-section">
-
-                <h2>📘 Degree Overview</h2>
-
-                <p id="detail-overview">
-                </p>
-
-            </div>
-
-
-            <!-- CURRICULUM -->
-
-            <div class="detail-section">
-
-                <h2>📚 Main Subjects</h2>
-
-                <p class="section-description">
-                    An introduction to subjects related to this
-                    field. Check the official curriculum for
-                    the exact course units.
-                </p>
-
-                <ul id="detail-subjects" class="detail-list">
-                </ul>
-
-            </div>
-
-
-            <!-- SKILLS -->
-
-            <div class="detail-section">
-
-                <h2>💡 Skills You Can Develop</h2>
-
-                <ul id="detail-skills" class="detail-list">
-                </ul>
-
-            </div>
-
-
-            <!-- CAREER OPPORTUNITIES -->
-
-            <div class="detail-section">
-
-                <h2>💼 Possible Career Paths</h2>
-
-                <p class="section-description">
-                    These are possible career areas related
-                    to the subject field, not guaranteed jobs.
-                </p>
-
-                <ul id="detail-careers" class="detail-list">
-                </ul>
-
-            </div>
-
-
-            <!-- HIGHER STUDIES -->
-
-            <div class="detail-section">
-
-                <h2>🚀 Further Study Opportunities</h2>
-
-                <ul id="detail-further" class="detail-list">
-                </ul>
-
-            </div>
-
-
-            <!-- OFFICIAL SOURCE -->
-
-            <div class="official-source-section">
-
-                <h2>🌐 Official University Information</h2>
-
-                <p>
-                    Always check the official university website
-                    and current programme handbook for the latest
-                    academic information.
-                </p>
-
-                <a
-                    id="detail-official-link"
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style="display: none;"
-                >
-                    Visit Official University Website →
-                </a>
-
-            </div>
-
-
-            <!-- DISCLAIMER -->
-
-            <div class="disclaimer">
-
-                <h3>Important Notice</h3>
-
-                <p>
-                    Degree information may change between academic
-                    years. Subjects, entry requirements and
-                    programme structures should be confirmed
-                    using official university publications.
-                    General career examples are not employment
-                    guarantees.
-                </p>
-
-            </div>
-
-
+        <div class="hero-note">A simple guide to degrees, careers and opportunities.</div>
+      </div>
+      <div class="hero-art">
+        <div class="art-circle circle-one"></div>
+        <div class="art-circle circle-two"></div>
+        <div class="hero-card">
+          <div class="hero-card-icon">🎓</div>
+          <span>Explore</span>
+          <strong>Your Possibilities</strong>
+          <small>Learn • Grow • Build</small>
         </div>
-
+        <div class="floating-tag tag-one">✨ Your journey</div>
+        <div class="floating-tag tag-two">🌍 Global opportunities</div>
+      </div>
     </section>
 
+    <section class="stats-section">
+      <div class="stat-item">
+        <strong>03</strong>
+        <span>Universities</span>
+      </div>
+      <div class="stat-item">
+        <strong>27</strong>
+        <span>Degree Programmes</span>
+      </div>
+      <div class="stat-item">
+        <strong>01</strong>
+        <span>Your Future</span>
+      </div>
+    </section>
 
-    <!-- FOOTER -->
+    <section class="section universities-section" id="universities">
+      <div class="section-heading">
+        <span class="eyebrow">EXPLORE INSTITUTIONS</span>
+        <h2>Choose your university</h2>
+        <p>Explore the selected management-related degree programmes offered by these universities.</p>
+      </div>
+      <div class="university-grid" id="university-cards"></div>
+    </section>
 
-    <footer class="footer">
+    <section class="section degrees-section" id="degrees">
+      <div class="section-heading">
+        <span class="eyebrow">FIND YOUR PATH</span>
+        <h2>Explore degree programmes</h2>
+        <p>Search for a degree or filter programmes by university.</p>
+      </div>
 
-        <h2>🎓 DegreeGuide</h2>
+      <div class="search-panel">
+        <div class="search-box">
+          <span>⌕</span>
+          <input type="text" id="search-input" placeholder="Search degrees, subjects or career paths...">
+        </div>
+        <select id="university-filter" aria-label="Filter by university">
+          <option value="all">All Universities</option>
+          <option value="colombo">University of Colombo</option>
+          <option value="sjp">University of Sri Jayewardenepura</option>
+          <option value="kelaniya">University of Kelaniya</option>
+        </select>
+      </div>
 
+      <div class="results-line">
+        <span id="results-count">27 programmes</span>
+        <span>Click a card to explore more →</span>
+      </div>
+      <div class="degree-grid" id="degree-grid"></div>
+      <div class="no-results" id="no-results" hidden>
+        <span>🔎</span>
+        <h3>No matching degrees found</h3>
+        <p>Try another search term or change the university filter.</p>
+      </div>
+    </section>
+
+    <section class="section career-section" id="career-guide">
+      <div class="section-heading">
+        <span class="eyebrow">THINK BEYOND THE DEGREE</span>
+        <h2>Career & international guide</h2>
+        <p>A degree is a starting point. Your skills, experience and professional development also shape your career.</p>
+      </div>
+
+      <div class="career-guide-grid">
+        <article class="guide-card">
+          <div class="guide-icon">🇱🇰</div>
+          <h3>Careers in Sri Lanka</h3>
+          <p>Explore possible entry-level and future career directions in local organisations, companies and institutions.</p>
+          <ul>
+            <li>Private sector companies</li>
+            <li>Banks and financial institutions</li>
+            <li>Government and public organisations</li>
+            <li>Entrepreneurship and startups</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <div class="guide-icon">🌍</div>
+          <h3>International opportunities</h3>
+          <p>Some career paths may lead to international opportunities, depending on experience, skills and employer requirements.</p>
+          <ul>
+            <li>International businesses</li>
+            <li>Multinational companies</li>
+            <li>Business operations and analytics</li>
+            <li>Marketing, HR and finance teams</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <div class="guide-icon">🇪🇺</div>
+          <h3>Working in Europe</h3>
+          <p>European employment depends on the country, occupation, language ability, work permission and recognition requirements.</p>
+          <ul>
+            <li>Check country-specific job requirements</li>
+            <li>Research qualification recognition</li>
+            <li>Develop English and local language skills</li>
+            <li>Build relevant work experience</li>
+          </ul>
+        </article>
+
+        <article class="guide-card">
+          <div class="guide-icon">📈</div>
+          <h3>Professional development</h3>
+          <p>Professional qualifications and practical skills can strengthen your profile. Choose them according to your intended career.</p>
+          <ul>
+            <li>Accounting and finance qualifications</li>
+            <li>Data analysis and digital skills</li>
+            <li>Project management knowledge</li>
+            <li>Communication and leadership</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="career-note">
+        <strong>Important:</strong> Career paths shown on this website are examples, not guaranteed jobs.
+        A degree title alone does not guarantee employment, a particular salary, a visa or professional recognition in another country.
+      </div>
+    </section>
+
+    <section class="section skills-section">
+      <div class="section-heading">
+        <span class="eyebrow">BUILD YOUR PROFILE</span>
+        <h2>Skills that make a difference</h2>
+        <p>These skills can be useful across many management-related careers.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card"><span>📊</span><strong>Data literacy</strong><p>Excel, reporting, data interpretation and analytical thinking.</p></div>
+        <div class="skill-card"><span>💻</span><strong>Digital skills</strong><p>Business software, digital tools and technology awareness.</p></div>
+        <div class="skill-card"><span>🗣️</span><strong>Communication</strong><p>Writing, presentations, teamwork and professional English.</p></div>
+        <div class="skill-card"><span>🧠</span><strong>Problem solving</strong><p>Critical thinking, decision-making and practical solutions.</p></div>
+        <div class="skill-card"><span>🤝</span><strong>Leadership</strong><p>Collaboration, responsibility and people management.</p></div>
+        <div class="skill-card"><span>🌐</span><strong>Global awareness</strong><p>Cultural understanding and awareness of international business.</p></div>
+      </div>
+    </section>
+
+    <section class="section salary-section">
+      <div class="salary-content">
+        <div>
+          <span class="eyebrow">UNDERSTAND THE JOB MARKET</span>
+          <h2>What about salaries?</h2>
+          <p>
+            There is no single salary attached to a degree. Pay varies according to the job,
+            employer, country, experience, skills and industry.
+          </p>
+        </div>
+        <div class="salary-points">
+          <div><span>01</span><p>Compare salaries by <strong>job title</strong>, not only by degree.</p></div>
+          <div><span>02</span><p>Check the <strong>country and year</strong> of the salary information.</p></div>
+          <div><span>03</span><p>Consider <strong>living costs, taxes and work conditions</strong>.</p></div>
+          <div><span>04</span><p>Use reliable labour-market and official statistical sources.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section resources-section">
+      <div class="section-heading">
+        <span class="eyebrow">DO YOUR RESEARCH</span>
+        <h2>Useful official resources</h2>
+        <p>Always verify programme details and entry requirements using current official sources.</p>
+      </div>
+      <div class="resource-list">
+        <a href="https://cmb.ac.lk/" target="_blank" rel="noopener noreferrer"><span>University of Colombo</span><b>Visit website ↗</b></a>
+        <a href="https://www.sjp.ac.lk/" target="_blank" rel="noopener noreferrer"><span>University of Sri Jayewardenepura</span><b>Visit website ↗</b></a>
+        <a href="https://www.kln.ac.lk/" target="_blank" rel="noopener noreferrer"><span>University of Kelaniya</span><b>Visit website ↗</b></a>
+        <a href="https://www.ugc.ac.lk/" target="_blank" rel="noopener noreferrer"><span>University Grants Commission – Sri Lanka</span><b>Visit website ↗</b></a>
+        <a href="https://europa.eu/youreurope/citizens/education/university/recognition/index_en.htm" target="_blank" rel="noopener noreferrer"><span>EU – Recognition of academic diplomas</span><b>Visit website ↗</b></a>
+        <a href="https://ec.europa.eu/eurostat" target="_blank" rel="noopener noreferrer"><span>Eurostat – European statistics</span><b>Visit website ↗</b></a>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="about-box">
+        <span class="eyebrow">ABOUT DEGREEGUIDE</span>
+        <h2>Make an informed choice.</h2>
         <p>
-            Explore. Understand. Plan Your Future.
+          DegreeGuide is an independent educational guide designed to help students
+          explore selected management-related degree programmes, possible career
+          directions and further learning opportunities.
         </p>
-
-        <p class="footer-small">
-            An educational information project about
-            management-related degree programmes in Sri Lanka.
+        <p class="disclaimer">
+          Programme availability, names, entry requirements, course structures and
+          duration can change. This website is not an official university or UGC
+          publication. Always confirm current information with the relevant university
+          and the latest UGC admissions handbook. Career examples are illustrative only.
         </p>
+      </div>
+    </section>
+  </main>
 
-        <p class="copyright">
-            © 2026 DegreeGuide. All rights reserved.
-        </p>
+  <section id="degree-details" class="details-page" hidden>
+    <div class="details-container">
+      <button class="back-btn" onclick="closeDegree()">← Back to degrees</button>
 
-    </footer>
+      <div class="detail-hero">
+        <span class="eyebrow" id="detail-university"></span>
+        <h1 id="detail-title"></h1>
+        <p id="detail-intro"></p>
+        <div class="detail-tags">
+          <span id="detail-category"></span>
+          <span id="detail-duration"></span>
+        </div>
+      </div>
 
+      <div class="detail-layout">
+        <div class="detail-main">
+          <article class="detail-card">
+            <h2>🎓 Degree overview</h2>
+            <p id="detail-overview"></p>
+          </article>
 
-    <!-- JAVASCRIPT -->
+          <article class="detail-card">
+            <h2>📚 Areas you may study</h2>
+            <p class="small-note">Illustrative subject areas only. The actual curriculum depends on the university and programme.</p>
+            <ul id="detail-subjects"></ul>
+          </article>
 
-    <script src="script.js"></script>
+          <article class="detail-card">
+            <h2>💼 Possible career paths in Sri Lanka</h2>
+            <ul id="detail-careers"></ul>
+          </article>
 
+          <article class="detail-card">
+            <h2>🌍 International career directions</h2>
+            <ul id="detail-international"></ul>
+          </article>
+
+          <article class="detail-card">
+            <h2>🇪🇺 Europe: what should you know?</h2>
+            <p id="detail-europe"></p>
+          </article>
+        </div>
+
+        <aside class="detail-side">
+          <article class="detail-card">
+            <h3>✨ Useful skills</h3>
+            <ul id="detail-skills"></ul>
+          </article>
+
+          <article class="detail-card">
+            <h3>📜 Further qualifications</h3>
+            <ul id="detail-qualifications"></ul>
+          </article>
+
+          <article class="detail-card">
+            <h3>📌 Entry requirements</h3>
+            <p id="detail-entry"></p>
+          </article>
+
+          <article class="detail-card">
+            <h3>⏳ Duration</h3>
+            <p id="detail-duration-note"></p>
+          </article>
+        </aside>
+      </div>
+
+      <div class="detail-footer-note">
+        <strong>Please remember:</strong> These career and subject examples are general guidance.
+        They are not official curriculum statements or promises of employment. Check the
+        university's current handbook for exact details.
+      </div>
+      <a id="detail-official-link" class="primary-btn official-btn" href="#" target="_blank" rel="noopener noreferrer">Visit official university website ↗</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="#" class="logo" onclick="goHome(); return false;"><span class="logo-icon">✦</span> DegreeGuide</a>
+      <p>Explore your options. Understand your future.</p>
+      <small>Independent student guide • 2026</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
-
 </html>
