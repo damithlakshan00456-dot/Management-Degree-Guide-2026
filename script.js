@@ -1,916 +1,1097 @@
-
-// ==========================================
-// DEGREE GUIDE - MAIN JAVASCRIPT
-// ==========================================
-
-
-// 1. UNIVERSITY INFORMATION
+// ============================================
+// DEGREEGUIDE - DEGREE DATABASE
+// 27 selected programme entries
+// ============================================
 
 const universities = {
     colombo: {
-        name: "University of Colombo",
-        short: "UOC",
-        icon: "🏛️",
-        website: "https://cmb.ac.lk/",
-        faculty: "https://mgmt.cmb.ac.lk/",
-        duration: "4 Years",
-        structure: "8 Semesters"
+      name: "University of Colombo",
+      short: "UOC",
+      icon: "🏛️",
+      description: "Explore management-related programmes offered by the University of Colombo.",
+      website: "https://cmb.ac.lk/"
     },
-
+  
     sjp: {
-        name: "University of Sri Jayewardenepura",
-        short: "USJ",
-        icon: "🎓",
-        website: "https://www.sjp.ac.lk/",
-        faculty: "https://mgt.sjp.ac.lk/",
-        duration: "4 Years",
-        structure: "8 Semesters"
+      name: "University of Sri Jayewardenepura",
+      short: "USJ",
+      icon: "🎓",
+      description: "Explore programmes offered by the Faculty of Management Studies and Commerce.",
+      website: "https://www.sjp.ac.lk/"
     },
-
+  
     kelaniya: {
-        name: "University of Kelaniya",
-        short: "UOK",
-        icon: "📚",
-        website: "https://www.kln.ac.lk/",
-        faculty: "https://fcms.kln.ac.lk/",
-        duration: "Check individual programme",
-        structure: "Check official programme guide"
+      name: "University of Kelaniya",
+      short: "UOK",
+      icon: "📚",
+      description: "Explore selected commerce and management-related programmes.",
+      website: "https://www.kln.ac.lk/"
     }
-};
-
-
-// 2. DEGREE PROGRAMMES
-
-const degrees = [
-
-    // UNIVERSITY OF COLOMBO
-
-    { id: "c1", university: "colombo", title: "BBA Honours in Accounting" },
-    { id: "c2", university: "colombo", title: "BBA Honours in Business Economics" },
-    { id: "c3", university: "colombo", title: "BBA Honours in Finance" },
-    { id: "c4", university: "colombo", title: "BBA Honours in Hospitality and Leisure Management" },
-    { id: "c5", university: "colombo", title: "BBA Honours in Human Resource Management" },
-    { id: "c6", university: "colombo", title: "BBA Honours in International Business" },
-    { id: "c7", university: "colombo", title: "BBA Honours in Management and Organization Studies" },
-    { id: "c8", university: "colombo", title: "BBA Honours in Marketing" },
-
-
-    // UNIVERSITY OF SRI JAYEWARDENEPURA
-
-    { id: "s1", university: "sjp", title: "B.Sc. Honours in Accounting" },
-    { id: "s2", university: "sjp", title: "B.Sc. Honours in Business Administration" },
-    { id: "s3", university: "sjp", title: "B.Sc. Honours in Business Administration (Business Economics)" },
-    { id: "s4", university: "sjp", title: "B.Com. Honours" },
-    { id: "s5", university: "sjp", title: "B.Sc. Honours in Operations and Technology Management" },
-    { id: "s6", university: "sjp", title: "B.Sc. Honours in Entrepreneurship" },
-    { id: "s7", university: "sjp", title: "B.Sc. Honours in Estate Management and Valuation" },
-    { id: "s8", university: "sjp", title: "B.Sc. Honours in Finance" },
-    { id: "s9", university: "sjp", title: "B.Sc. Honours in Human Resource Management" },
-    { id: "s10", university: "sjp", title: "B.Sc. Honours in Business Information Systems" },
-    { id: "s11", university: "sjp", title: "B.Sc. Honours in Marketing Management" },
-    { id: "s12", university: "sjp", title: "B.Sc. Honours in Management (Public)" },
-
-
-    // UNIVERSITY OF KELANIYA
-
-    { id: "k1", university: "kelaniya", title: "BBM Special Degree in Accountancy" },
-    { id: "k2", university: "kelaniya", title: "BBM Special Degree in Finance" },
-    { id: "k3", university: "kelaniya", title: "BBM Special Degree in Human Resource" },
-    { id: "k4", university: "kelaniya", title: "BBM Special Degree in Marketing" },
-    { id: "k5", university: "kelaniya", title: "Bachelor of Commerce (Special) Degree" },
-    { id: "k6", university: "kelaniya", title: "B.Com. Special Degree in Business Technology" },
-    { id: "k7", university: "kelaniya", title: "B.Com. Special Degree in Entrepreneurship" }
-
-];
-
-
-// 3. CATEGORY DETECTION
-
-function getCategory(title) {
-
-    const t = title.toLowerCase();
-
-    if (t.includes("account")) return "Accounting";
-    if (t.includes("finance")) return "Finance";
-
-    if (
-        t.includes("human resource") ||
-        t.includes("hrm")
-    ) return "Human Resource Management";
-
-    if (t.includes("marketing")) return "Marketing";
-
-    if (
-        t.includes("business information") ||
-        t.includes("business technology")
-    ) return "Information Systems and Technology";
-
-    if (t.includes("business economics")) return "Business Economics";
-
-    if (t.includes("hospitality")) return "Hospitality Management";
-
-    if (t.includes("international")) return "International Business";
-
-    if (t.includes("entrepreneurship")) return "Entrepreneurship";
-
-    if (
-        t.includes("estate") ||
-        t.includes("valuation")
-    ) return "Estate Management and Valuation";
-
-    if (t.includes("operations")) return "Operations Management";
-
-    if (t.includes("public")) return "Public Management";
-
-    if (t.includes("commerce")) return "Commerce";
-
-    if (
-        t.includes("management") ||
-        t.includes("administration")
-    ) return "Business Management";
-
-    return "Management Studies";
-}
-
-
-// 4. GENERAL SUBJECT INFORMATION
-// These are introductory examples, not official course units.
-
-const categoryInfo = {
-
-    "Accounting": {
-        intro: "Accounting focuses on recording, analysing and communicating financial information to support business decisions.",
-        overview: "This field introduces financial reporting, accounting systems and the financial activities of organisations.",
-        subjects: [
-            "Financial Accounting",
-            "Management Accounting",
-            "Auditing",
-            "Taxation",
-            "Financial Reporting"
-        ],
-        skills: [
-            "Analytical thinking",
-            "Numerical skills",
-            "Attention to detail",
-            "Problem solving",
-            "Financial reporting"
-        ],
-        careers: [
-            "Accountant",
-            "Auditor",
-            "Financial Analyst",
-            "Tax Consultant",
-            "Management Accountant"
-        ],
-        further: [
-            "Professional accounting qualifications",
-            "MBA",
-            "Master's in Accounting",
-            "Master's in Finance"
-        ]
+  };
+  
+  
+  // ============================================
+  // CAREER INFORMATION BY SUBJECT AREA
+  // These are illustrative career directions.
+  // They are NOT guaranteed employment outcomes.
+  // ============================================
+  
+  const careerData = {
+  
+    accounting: {
+      category: "Accounting",
+      intro: "Accounting focuses on recording, analysing and communicating financial information. It can be useful in businesses, financial institutions and professional services.",
+      overview: "Students interested in accounting may explore financial reporting, management accounting, taxation, auditing and business finance. Exact subjects depend on the university curriculum.",
+      subjects: [
+        "Financial accounting",
+        "Management accounting",
+        "Auditing concepts",
+        "Taxation concepts",
+        "Business finance",
+        "Financial reporting"
+      ],
+      careers: [
+        "Accounts Assistant",
+        "Audit Associate",
+        "Accounts Executive",
+        "Finance Executive",
+        "Management Accounting Assistant",
+        "Financial Reporting Assistant"
+      ],
+      international: [
+        "Accounting Associate in international companies",
+        "Audit and assurance support roles",
+        "Accounts payable or receivable roles",
+        "Financial reporting support",
+        "Shared services finance roles"
+      ],
+      skills: [
+        "Excel and spreadsheet skills",
+        "Financial statement understanding",
+        "Attention to detail",
+        "Analytical thinking",
+        "Communication",
+        "Accounting software awareness"
+      ],
+      qualifications: [
+        "CA Sri Lanka",
+        "ACCA",
+        "CIMA",
+        "Other relevant accounting qualifications"
+      ],
+      europe: "Accounting-related roles exist in many European countries. However, local accounting rules, tax systems, language requirements and professional-body requirements differ. Some international companies recruit for finance support roles, but a Sri Lankan degree does not automatically provide professional recognition in every country."
     },
-
-    "Finance": {
-        intro: "Finance focuses on managing money, investments and financial resources.",
-        overview: "Students explore financial planning, investment decisions, financial markets and risk management.",
-        subjects: [
-            "Corporate Finance",
-            "Investment Analysis",
-            "Financial Management",
-            "Banking",
-            "Risk Management"
-        ],
-        skills: [
-            "Financial analysis",
-            "Decision making",
-            "Numerical skills",
-            "Critical thinking",
-            "Research"
-        ],
-        careers: [
-            "Financial Analyst",
-            "Banking Officer",
-            "Investment Analyst",
-            "Finance Executive",
-            "Risk Analyst"
-        ],
-        further: [
-            "CFA qualification",
-            "MBA",
-            "Master's in Finance",
-            "Professional banking qualifications"
-        ]
+  
+    finance: {
+      category: "Finance",
+      intro: "Finance focuses on how individuals and organisations manage money, investments, financial risks and funding decisions.",
+      overview: "This area may introduce financial markets, investment analysis, corporate finance, banking and risk management. The exact curriculum should be checked in the university handbook.",
+      subjects: [
+        "Corporate finance",
+        "Investment analysis",
+        "Financial markets",
+        "Banking",
+        "Risk management",
+        "Financial management"
+      ],
+      careers: [
+        "Banking Associate",
+        "Finance Executive",
+        "Credit Analyst Trainee",
+        "Investment Operations Assistant",
+        "Treasury Assistant",
+        "Financial Analyst Trainee"
+      ],
+      international: [
+        "Financial operations roles",
+        "Banking support roles",
+        "Investment operations",
+        "Credit and risk support",
+        "Corporate finance support"
+      ],
+      skills: [
+        "Financial analysis",
+        "Excel and financial modelling",
+        "Numerical reasoning",
+        "Data interpretation",
+        "Risk awareness",
+        "Professional communication"
+      ],
+      qualifications: [
+        "CFA programme, where relevant",
+        "ACCA or CIMA, depending on career direction",
+        "Banking and finance certifications",
+        "Data analysis qualifications"
+      ],
+      europe: "Finance opportunities exist in international banks, financial services and multinational companies. Employers may require relevant experience, technical skills, language ability and work authorisation. Regulated financial activities can have additional country-specific requirements."
     },
-
-    "Human Resource Management": {
-        intro: "Human Resource Management focuses on managing people and supporting employee development.",
-        overview: "This field explores recruitment, training, employee relations and workplace behaviour.",
-        subjects: [
-            "Human Resource Management",
-            "Organisational Behaviour",
-            "Training and Development",
-            "Recruitment and Selection",
-            "Employee Relations"
-        ],
-        skills: [
-            "Communication",
-            "Leadership",
-            "Conflict resolution",
-            "Teamwork",
-            "People management"
-        ],
-        careers: [
-            "HR Executive",
-            "HR Manager",
-            "Recruitment Specialist",
-            "Training Coordinator",
-            "Talent Development Officer"
-        ],
-        further: [
-            "MBA",
-            "Master's in Human Resource Management",
-            "Professional HR qualifications"
-        ]
+  
+    marketing: {
+      category: "Marketing",
+      intro: "Marketing focuses on understanding customers, developing brands, communicating value and helping organisations reach their target markets.",
+      overview: "Students may explore consumer behaviour, branding, market research, advertising, digital marketing and marketing strategy.",
+      subjects: [
+        "Marketing principles",
+        "Consumer behaviour",
+        "Brand management",
+        "Market research",
+        "Digital marketing",
+        "Marketing communication"
+      ],
+      careers: [
+        "Marketing Executive",
+        "Digital Marketing Assistant",
+        "Brand Assistant",
+        "Market Research Assistant",
+        "Social Media Executive",
+        "Sales and Marketing Executive"
+      ],
+      international: [
+        "Digital Marketing Executive",
+        "Marketing Coordinator",
+        "Content Marketing Assistant",
+        "Brand Support Specialist",
+        "Market Research Analyst"
+      ],
+      skills: [
+        "Content creation",
+        "Digital advertising knowledge",
+        "Communication",
+        "Market research",
+        "Data analysis",
+        "Creative problem solving"
+      ],
+      qualifications: [
+        "CIM qualifications",
+        "Google digital marketing courses",
+        "Meta marketing certifications",
+        "Analytics and SEO training"
+      ],
+      europe: "Marketing roles are available across European industries. Digital marketing, analytics and content skills can be useful, but local language and cultural knowledge are often important, particularly for customer-facing positions."
     },
-
-    "Marketing": {
-        intro: "Marketing focuses on understanding customers and creating value through products and services.",
-        overview: "This field introduces branding, advertising, consumer behaviour and market research.",
-        subjects: [
-            "Principles of Marketing",
-            "Consumer Behaviour",
-            "Digital Marketing",
-            "Brand Management",
-            "Market Research"
-        ],
-        skills: [
-            "Creativity",
-            "Communication",
-            "Market analysis",
-            "Strategic thinking",
-            "Presentation"
-        ],
-        careers: [
-            "Marketing Executive",
-            "Brand Manager",
-            "Digital Marketing Specialist",
-            "Market Research Analyst",
-            "Marketing Manager"
-        ],
-        further: [
-            "MBA",
-            "Master's in Marketing",
-            "Professional digital marketing qualifications"
-        ]
+  
+    hr: {
+      category: "Human Resource Management",
+      intro: "Human Resource Management focuses on people in organisations, including recruitment, employee development, performance and workplace relations.",
+      overview: "This field may introduce recruitment, training, organisational behaviour, employment relations and human resource strategy.",
+      subjects: [
+        "Human resource management",
+        "Organisational behaviour",
+        "Recruitment and selection",
+        "Training and development",
+        "Performance management",
+        "Employment relations"
+      ],
+      careers: [
+        "HR Assistant",
+        "HR Executive",
+        "Recruitment Coordinator",
+        "Training and Development Assistant",
+        "Talent Acquisition Assistant",
+        "HR Operations Executive"
+      ],
+      international: [
+        "HR Operations Assistant",
+        "Recruitment Coordinator",
+        "Talent Acquisition Associate",
+        "Learning and Development Assistant",
+        "People Operations Assistant"
+      ],
+      skills: [
+        "Communication",
+        "Conflict resolution",
+        "People management",
+        "Organisation",
+        "HR information systems",
+        "Employment law awareness"
+      ],
+      qualifications: [
+        "CIPM Sri Lanka qualifications",
+        "CIPD qualifications",
+        "HR analytics courses",
+        "People management certifications"
+      ],
+      europe: "HR roles are available in European companies, but employment law and workplace practices differ by country. Local language skills are particularly useful for recruitment, employee relations and HR advisory positions."
     },
-
-    "Business Economics": {
-        intro: "Business Economics combines economic concepts with business decision-making.",
-        overview: "Students explore markets, economic policies and how economic changes affect organisations.",
-        subjects: [
-            "Microeconomics",
-            "Macroeconomics",
-            "Business Economics",
-            "Economic Policy",
-            "Statistics"
-        ],
-        skills: [
-            "Economic analysis",
-            "Research",
-            "Critical thinking",
-            "Data interpretation",
-            "Decision making"
-        ],
-        careers: [
-            "Economic Research Assistant",
-            "Business Analyst",
-            "Research Analyst",
-            "Market Analyst",
-            "Policy Assistant"
-        ],
-        further: [
-            "MBA",
-            "Master's in Economics",
-            "Master's in Business Economics"
-        ]
+  
+    business: {
+      category: "Business Administration",
+      intro: "Business Administration provides a broad understanding of how organisations operate and make decisions.",
+      overview: "This area may cover management, strategy, operations, marketing, finance, human resources and organisational decision-making.",
+      subjects: [
+        "Principles of management",
+        "Business strategy",
+        "Organisational behaviour",
+        "Business communication",
+        "Operations management",
+        "Business research"
+      ],
+      careers: [
+        "Management Trainee",
+        "Business Development Executive",
+        "Operations Executive",
+        "Project Coordinator",
+        "Administrative Executive",
+        "Business Support Analyst"
+      ],
+      international: [
+        "Business Operations Associate",
+        "Management Trainee",
+        "Project Support Officer",
+        "Business Development Associate",
+        "Operations Coordinator"
+      ],
+      skills: [
+        "Leadership",
+        "Communication",
+        "Business analysis",
+        "Project coordination",
+        "Problem solving",
+        "Digital literacy"
+      ],
+      qualifications: [
+        "Project management certifications",
+        "MBA or relevant postgraduate study",
+        "Business analytics courses",
+        "Professional communication training"
+      ],
+      europe: "Business administration graduates may apply for a range of business support and operations positions. Employers generally assess the candidate's experience, skills, language ability and eligibility to work in the country."
     },
-
-    "Information Systems and Technology": {
-        intro: "This field connects business management with information systems and technology.",
-        overview: "It explores how organisations use digital systems, information and data to improve business activities.",
-        subjects: [
-            "Management Information Systems",
-            "Database Management",
-            "Business Analytics",
-            "Information Systems",
-            "Digital Business"
-        ],
-        skills: [
-            "Problem solving",
-            "Data analysis",
-            "Technology awareness",
-            "Business communication",
-            "Analytical thinking"
-        ],
-        careers: [
-            "Business Analyst",
-            "Systems Analyst",
-            "IT Project Coordinator",
-            "Business Systems Executive",
-            "Data Analyst"
-        ],
-        further: [
-            "MBA",
-            "Master's in Information Systems",
-            "Master's in Business Analytics"
-        ]
+  
+    economics: {
+      category: "Business Economics",
+      intro: "Business Economics applies economic thinking to business decisions, markets, policy and resource allocation.",
+      overview: "Students may explore microeconomics, macroeconomics, business statistics, market structures and economic analysis.",
+      subjects: [
+        "Microeconomics",
+        "Macroeconomics",
+        "Business economics",
+        "Statistics",
+        "Economic policy",
+        "Research methods"
+      ],
+      careers: [
+        "Research Assistant",
+        "Business Analyst Trainee",
+        "Economic Research Assistant",
+        "Market Research Executive",
+        "Planning Assistant",
+        "Data Analyst Trainee"
+      ],
+      international: [
+        "Economic Research Assistant",
+        "Business Research Analyst",
+        "Market Intelligence Assistant",
+        "Policy Research Support",
+        "Data and Reporting Associate"
+      ],
+      skills: [
+        "Economic reasoning",
+        "Statistics",
+        "Excel",
+        "Research",
+        "Data interpretation",
+        "Report writing"
+      ],
+      qualifications: [
+        "Data analytics training",
+        "Economics postgraduate study",
+        "Statistics courses",
+        "Research and policy analysis training"
+      ],
+      europe: "Economics-related opportunities may exist in research organisations, consulting firms and businesses. Analytical ability, relevant postgraduate study and language skills can be important for specialised positions."
     },
-
-    "Hospitality Management": {
-        intro: "Hospitality Management focuses on managing services and experiences in the hospitality industry.",
-        overview: "Students explore service management, customer experience and hospitality operations.",
-        subjects: [
-            "Hospitality Management",
-            "Service Marketing",
-            "Tourism Management",
-            "Customer Experience",
-            "Operations Management"
-        ],
-        skills: [
-            "Communication",
-            "Customer service",
-            "Organisation",
-            "Leadership",
-            "Problem solving"
-        ],
-        careers: [
-            "Hotel Management Executive",
-            "Hospitality Manager",
-            "Guest Relations Executive",
-            "Event Coordinator",
-            "Service Manager"
-        ],
-        further: [
-            "MBA",
-            "Master's in Hospitality Management",
-            "Master's in Tourism Management"
-        ]
+  
+    internationalBusiness: {
+      category: "International Business",
+      intro: "International Business explores how organisations operate across national borders and manage global business activities.",
+      overview: "This area may cover international trade, global strategy, cross-cultural management, international marketing and global supply chains.",
+      subjects: [
+        "International business",
+        "International trade",
+        "Global marketing",
+        "Cross-cultural management",
+        "International finance",
+        "Global supply chains"
+      ],
+      careers: [
+        "Export Executive",
+        "Import Coordinator",
+        "International Business Assistant",
+        "Business Development Executive",
+        "Trade Operations Assistant",
+        "Supply Chain Coordinator"
+      ],
+      international: [
+        "International Trade Coordinator",
+        "Global Business Operations Associate",
+        "Export and Import Executive",
+        "International Sales Coordinator",
+        "Supply Chain Operations Associate"
+      ],
+      skills: [
+        "Cross-cultural communication",
+        "Business English",
+        "Negotiation",
+        "International market research",
+        "Logistics awareness",
+        "Problem solving"
+      ],
+      qualifications: [
+        "International trade courses",
+        "Supply chain qualifications",
+        "Logistics certifications",
+        "Business language training"
+      ],
+      europe: "International business knowledge can be relevant to global companies and trade-related organisations. Work authorisation, language ability and knowledge of regional regulations remain important."
     },
-
-    "International Business": {
-        intro: "International Business explores how companies operate across countries and global markets.",
-        overview: "Students explore international trade, global markets and cross-cultural business activities.",
-        subjects: [
-            "International Business",
-            "Global Marketing",
-            "International Trade",
-            "Global Business Strategy",
-            "Cross-cultural Management"
-        ],
-        skills: [
-            "Communication",
-            "Research",
-            "Cultural awareness",
-            "Negotiation",
-            "Strategic thinking"
-        ],
-        careers: [
-            "International Business Executive",
-            "Export Executive",
-            "Business Development Executive",
-            "International Marketing Executive",
-            "Trade Analyst"
-        ],
-        further: [
-            "MBA",
-            "Master's in International Business",
-            "Master's in Global Management"
-        ]
+  
+    hospitality: {
+      category: "Hospitality and Tourism",
+      intro: "Hospitality and leisure management focuses on services, guest experiences, tourism and the operation of hospitality organisations.",
+      overview: "This area may introduce hotel operations, tourism management, service quality, events and hospitality marketing.",
+      subjects: [
+        "Hospitality management",
+        "Tourism management",
+        "Service quality",
+        "Hotel operations",
+        "Event management",
+        "Hospitality marketing"
+      ],
+      careers: [
+        "Hotel Operations Executive",
+        "Guest Relations Executive",
+        "Tour Operations Assistant",
+        "Events Coordinator",
+        "Front Office Executive",
+        "Hospitality Management Trainee"
+      ],
+      international: [
+        "Guest Services Associate",
+        "Hotel Operations Coordinator",
+        "Events Assistant",
+        "Tourism Operations Assistant",
+        "Hospitality Management Trainee"
+      ],
+      skills: [
+        "Customer service",
+        "Communication",
+        "Foreign languages",
+        "Teamwork",
+        "Problem solving",
+        "Service management"
+      ],
+      qualifications: [
+        "Hospitality management certifications",
+        "Tourism qualifications",
+        "Foreign language courses",
+        "Event management training"
+      ],
+      europe: "Hospitality and tourism jobs are available in many European destinations. Requirements vary by role and country. Language ability, practical experience and permission to work are important considerations."
     },
-
-    "Entrepreneurship": {
-        intro: "Entrepreneurship focuses on identifying opportunities and developing new business ideas.",
-        overview: "Students explore innovation, business planning and the development of new ventures.",
-        subjects: [
-            "Entrepreneurship",
-            "Business Planning",
-            "Innovation Management",
-            "Small Business Management",
-            "New Venture Development"
-        ],
-        skills: [
-            "Creativity",
-            "Leadership",
-            "Problem solving",
-            "Planning",
-            "Decision making"
-        ],
-        careers: [
-            "Entrepreneur",
-            "Business Development Executive",
-            "Business Consultant",
-            "Startup Coordinator",
-            "Innovation Executive"
-        ],
-        further: [
-            "MBA",
-            "Master's in Entrepreneurship",
-            "Master's in Innovation Management"
-        ]
+  
+    managementStudies: {
+      category: "Management and Organisation",
+      intro: "Management and Organisation Studies explores how people, structures and processes work together within organisations.",
+      overview: "Students may explore organisational behaviour, management theory, leadership, strategy and organisational development.",
+      subjects: [
+        "Management theory",
+        "Organisational behaviour",
+        "Leadership",
+        "Strategic management",
+        "Organisational development",
+        "Business research"
+      ],
+      careers: [
+        "Management Trainee",
+        "Administrative Executive",
+        "Project Coordinator",
+        "Operations Executive",
+        "Organisational Development Assistant",
+        "Business Support Executive"
+      ],
+      international: [
+        "Business Operations Associate",
+        "Project Support Coordinator",
+        "Management Trainee",
+        "Organisation Development Assistant",
+        "Administrative Coordinator"
+      ],
+      skills: [
+        "Leadership",
+        "Teamwork",
+        "Communication",
+        "Critical thinking",
+        "Project coordination",
+        "Business analysis"
+      ],
+      qualifications: [
+        "Project management training",
+        "Human resource qualifications",
+        "MBA or postgraduate study",
+        "Leadership development courses"
+      ],
+      europe: "Organisational and management skills are relevant to many industries. International opportunities depend on experience, language skills, role requirements and the right to work in the destination country."
     },
-
-    "Estate Management and Valuation": {
-        intro: "This field focuses on property, real estate, valuation and property asset management.",
-        overview: "Students explore property markets, valuation principles and real estate management.",
-        subjects: [
-            "Property Valuation",
-            "Real Estate Management",
-            "Property Economics",
-            "Land Management",
-            "Property Law"
-        ],
-        skills: [
-            "Analytical thinking",
-            "Research",
-            "Valuation skills",
-            "Communication",
-            "Decision making"
-        ],
-        careers: [
-            "Valuation Assistant",
-            "Property Executive",
-            "Real Estate Analyst",
-            "Property Manager",
-            "Real Estate Consultant"
-        ],
-        further: [
-            "MBA",
-            "Master's in Real Estate",
-            "Postgraduate studies in Property Management"
-        ]
+  
+    operations: {
+      category: "Operations and Technology Management",
+      intro: "Operations and Technology Management focuses on improving organisational processes through effective resource and technology management.",
+      overview: "This area may introduce operations strategy, process improvement, quality management, supply chains and business technology.",
+      subjects: [
+        "Operations management",
+        "Quality management",
+        "Supply chain management",
+        "Process improvement",
+        "Technology management",
+        "Project management"
+      ],
+      careers: [
+        "Operations Executive",
+        "Supply Chain Assistant",
+        "Quality Assurance Executive",
+        "Process Improvement Assistant",
+        "Production Planning Assistant",
+        "Operations Analyst Trainee"
+      ],
+      international: [
+        "Operations Coordinator",
+        "Supply Chain Associate",
+        "Process Analyst",
+        "Quality Operations Assistant",
+        "Production Planning Associate"
+      ],
+      skills: [
+        "Process analysis",
+        "Excel and reporting",
+        "Project management",
+        "Problem solving",
+        "Quality awareness",
+        "Digital tools"
+      ],
+      qualifications: [
+        "Supply chain qualifications",
+        "Lean and quality management training",
+        "Project management certifications",
+        "Business analytics courses"
+      ],
+      europe: "Operations and supply chain functions are important across European industries. Employers may value process knowledge, analytical ability, digital tools and relevant work experience."
     },
-
-    "Operations Management": {
-        intro: "Operations Management focuses on improving the processes used to produce goods and deliver services.",
-        overview: "Students explore operations, quality, supply chains and organisational efficiency.",
-        subjects: [
-            "Operations Management",
-            "Supply Chain Management",
-            "Quality Management",
-            "Project Management",
-            "Process Improvement"
-        ],
-        skills: [
-            "Planning",
-            "Problem solving",
-            "Analytical thinking",
-            "Organisation",
-            "Process management"
-        ],
-        careers: [
-            "Operations Executive",
-            "Supply Chain Executive",
-            "Project Coordinator",
-            "Quality Executive",
-            "Operations Manager"
-        ],
-        further: [
-            "MBA",
-            "Master's in Operations Management",
-            "Master's in Supply Chain Management"
-        ]
+  
+    entrepreneurship: {
+      category: "Entrepreneurship",
+      intro: "Entrepreneurship focuses on identifying opportunities, developing business ideas and building sustainable ventures.",
+      overview: "Students may explore innovation, business planning, small business management, entrepreneurial finance and new venture development.",
+      subjects: [
+        "Entrepreneurship",
+        "Business planning",
+        "Innovation management",
+        "Small business management",
+        "Entrepreneurial finance",
+        "Marketing for startups"
+      ],
+      careers: [
+        "Business Development Executive",
+        "Startup Operations Associate",
+        "Small Business Coordinator",
+        "Innovation Assistant",
+        "Business Support Executive",
+        "Entrepreneur or Founder"
+      ],
+      international: [
+        "Startup Operations Associate",
+        "Business Development Associate",
+        "Innovation Project Assistant",
+        "Small Business Consultant Assistant",
+        "Venture Support Associate"
+      ],
+      skills: [
+        "Opportunity identification",
+        "Business planning",
+        "Financial literacy",
+        "Communication",
+        "Innovation",
+        "Digital marketing"
+      ],
+      qualifications: [
+        "Startup and innovation programmes",
+        "Business analytics courses",
+        "Project management training",
+        "Entrepreneurship development programmes"
+      ],
+      europe: "Entrepreneurship can support work in startups and innovation-focused organisations. Starting a business or working as an entrepreneur in another country may involve specific immigration, registration and funding rules."
     },
-
-    "Public Management": {
-        intro: "Public Management focuses on managing organisations and services in the public sector.",
-        overview: "Students explore public administration, policy, governance and public service management.",
-        subjects: [
-            "Public Administration",
-            "Public Policy",
-            "Governance",
-            "Public Finance",
-            "Organisational Management"
-        ],
-        skills: [
-            "Leadership",
-            "Communication",
-            "Policy analysis",
-            "Planning",
-            "Decision making"
-        ],
-        careers: [
-            "Public Administration Officer",
-            "Management Assistant",
-            "Policy Research Assistant",
-            "Project Officer",
-            "Administrative Executive"
-        ],
-        further: [
-            "Master's in Public Administration",
-            "MBA",
-            "Master's in Public Policy"
-        ]
+  
+    estate: {
+      category: "Estate Management and Valuation",
+      intro: "Estate Management and Valuation relates to property, land, real estate markets, valuation and property management.",
+      overview: "Students may explore property markets, valuation principles, land economics, property law and real estate management.",
+      subjects: [
+        "Property valuation",
+        "Real estate management",
+        "Land economics",
+        "Property law",
+        "Property investment",
+        "Real estate markets"
+      ],
+      careers: [
+        "Valuation Assistant",
+        "Property Management Executive",
+        "Real Estate Research Assistant",
+        "Property Consultant Assistant",
+        "Estate Management Assistant",
+        "Property Operations Executive"
+      ],
+      international: [
+        "Property Management Assistant",
+        "Real Estate Research Associate",
+        "Property Operations Coordinator",
+        "Valuation Support Assistant",
+        "Real Estate Administration Associate"
+      ],
+      skills: [
+        "Property market research",
+        "Numerical analysis",
+        "Report writing",
+        "Communication",
+        "Research skills",
+        "Property software awareness"
+      ],
+      qualifications: [
+        "Relevant valuation and surveying professional pathways",
+        "Real estate management training",
+        "Property investment courses",
+        "GIS and property data skills"
+      ],
+      europe: "Property valuation and real estate work are often influenced by national laws, local standards and professional requirements. Recognition of qualifications and the right to practise must be checked in the specific country."
     },
-
-    "Commerce": {
-        intro: "Commerce provides a broad understanding of business, finance, trade and organisational activities.",
-        overview: "Students explore different areas of commerce and how businesses operate in modern economies.",
-        subjects: [
-            "Business Management",
-            "Accounting",
-            "Finance",
-            "Economics",
-            "Business Law"
-        ],
-        skills: [
-            "Business communication",
-            "Analytical thinking",
-            "Numerical skills",
-            "Problem solving",
-            "Teamwork"
-        ],
-        careers: [
-            "Business Executive",
-            "Accounts Executive",
-            "Finance Executive",
-            "Business Analyst",
-            "Management Trainee"
-        ],
-        further: [
-            "MBA",
-            "Master's in Commerce",
-            "Professional business qualifications"
-        ]
+  
+    bis: {
+      category: "Business Information Systems",
+      intro: "Business Information Systems connects business processes with information technology and digital systems.",
+      overview: "This field may cover business systems, databases, information management, systems analysis and technology-supported business processes.",
+      subjects: [
+        "Information systems",
+        "Database management",
+        "Systems analysis",
+        "Business process management",
+        "IT project management",
+        "Business analytics"
+      ],
+      careers: [
+        "Business Analyst Trainee",
+        "Systems Support Analyst",
+        "IT Project Coordinator",
+        "Business Systems Assistant",
+        "Data Reporting Assistant",
+        "Application Support Associate"
+      ],
+      international: [
+        "Business Analyst Associate",
+        "Systems Support Analyst",
+        "IT Operations Associate",
+        "Business Intelligence Assistant",
+        "Application Support Analyst"
+      ],
+      skills: [
+        "Excel and data analysis",
+        "Database concepts",
+        "SQL fundamentals",
+        "Systems thinking",
+        "Documentation",
+        "Communication"
+      ],
+      qualifications: [
+        "SQL and database courses",
+        "Power BI or similar analytics training",
+        "Business analysis certifications",
+        "Project management qualifications"
+      ],
+      europe: "Business systems and analytics skills are useful across many industries. Technical ability, practical projects, experience and work authorisation can influence international opportunities."
     },
-
-    "Business Management": {
-        intro: "Business Management focuses on planning, organising and managing business activities.",
-        overview: "Students explore how organisations work and how managers make decisions.",
-        subjects: [
-            "Principles of Management",
-            "Organisational Behaviour",
-            "Business Strategy",
-            "Business Communication",
-            "Operations Management"
-        ],
-        skills: [
-            "Leadership",
-            "Communication",
-            "Planning",
-            "Teamwork",
-            "Decision making"
-        ],
-        careers: [
-            "Management Trainee",
-            "Business Executive",
-            "Project Coordinator",
-            "Business Development Executive",
-            "Operations Executive"
-        ],
-        further: [
-            "MBA",
-            "Master's in Management",
-            "Master's in Business Administration"
-        ]
+  
+    commerce: {
+      category: "Commerce",
+      intro: "Commerce provides a broad understanding of business activities, markets, trade and organisational functions.",
+      overview: "Commerce-related studies may introduce accounting, economics, finance, marketing, management and business law.",
+      subjects: [
+        "Business management",
+        "Accounting",
+        "Economics",
+        "Business law",
+        "Marketing",
+        "Business statistics"
+      ],
+      careers: [
+        "Business Executive",
+        "Accounts Assistant",
+        "Banking Associate",
+        "Administrative Executive",
+        "Sales Executive",
+        "Business Development Assistant"
+      ],
+      international: [
+        "Business Support Associate",
+        "Finance Operations Assistant",
+        "Trade Operations Assistant",
+        "Sales Coordinator",
+        "Business Administration Associate"
+      ],
+      skills: [
+        "Business communication",
+        "Numeracy",
+        "Excel",
+        "Commercial awareness",
+        "Problem solving",
+        "Teamwork"
+      ],
+      qualifications: [
+        "Accounting qualifications, if relevant",
+        "Banking and finance courses",
+        "Business analytics training",
+        "Professional communication courses"
+      ],
+      europe: "Commerce provides broad business knowledge, but career outcomes depend on the student's chosen specialisation, experience and additional skills. Country-specific employment and qualification requirements should be checked."
     },
-
-    "Management Studies": {
-        intro: "Management Studies introduces the principles and practices of managing organisations.",
-        overview: "Students explore business functions, organisational behaviour and management decision-making.",
-        subjects: [
-            "Principles of Management",
-            "Business Communication",
-            "Organisational Behaviour",
-            "Business Strategy",
-            "Business Economics"
-        ],
-        skills: [
-            "Communication",
-            "Leadership",
-            "Critical thinking",
-            "Planning",
-            "Teamwork"
-        ],
-        careers: [
-            "Management Trainee",
-            "Business Executive",
-            "Administrative Executive",
-            "Project Coordinator",
-            "Business Development Executive"
-        ],
-        further: [
-            "MBA",
-            "Master's in Management",
-            "Postgraduate business studies"
-        ]
+  
+    businessTechnology: {
+      category: "Business Technology",
+      intro: "Business Technology explores the use of technology to improve business processes, services and organisational performance.",
+      overview: "Students may explore business systems, digital operations, information management, technology applications and business process improvement.",
+      subjects: [
+        "Business technology",
+        "Information systems",
+        "Digital business",
+        "Business process management",
+        "Data management",
+        "Technology applications"
+      ],
+      careers: [
+        "Business Systems Assistant",
+        "Digital Operations Executive",
+        "IT Project Assistant",
+        "Business Support Analyst",
+        "Process Improvement Assistant",
+        "Technology Support Coordinator"
+      ],
+      international: [
+        "Digital Operations Associate",
+        "Business Systems Support",
+        "IT Project Coordinator",
+        "Business Process Analyst",
+        "Technology Operations Assistant"
+      ],
+      skills: [
+        "Digital literacy",
+        "Excel and reporting",
+        "Systems thinking",
+        "Data handling",
+        "Communication",
+        "Problem solving"
+      ],
+      qualifications: [
+        "Data analytics courses",
+        "Business information systems training",
+        "Project management certifications",
+        "Digital business courses"
+      ],
+      europe: "Digital business skills can be relevant to international employers. Practical experience, technical ability, communication and country-specific work requirements remain important."
+    },
+  
+    publicManagement: {
+      category: "Public Management",
+      intro: "Public Management focuses on managing public organisations, public services, policy implementation and institutional performance.",
+      overview: "This area may cover public administration, governance, public policy, organisational management and public sector planning.",
+      subjects: [
+        "Public administration",
+        "Public policy",
+        "Governance",
+        "Public sector management",
+        "Development management",
+        "Public finance concepts"
+      ],
+      careers: [
+        "Administrative Officer",
+        "Project Assistant",
+        "Programme Assistant",
+        "Research Assistant",
+        "Development Sector Assistant",
+        "Public Sector Management Support"
+      ],
+      international: [
+        "Programme Assistant",
+        "Development Project Coordinator",
+        "Research Support Officer",
+        "NGO Administration Associate",
+        "Policy Research Assistant"
+      ],
+      skills: [
+        "Report writing",
+        "Research",
+        "Communication",
+        "Policy analysis",
+        "Project coordination",
+        "Public administration knowledge"
+      ],
+      qualifications: [
+        "Public policy postgraduate study",
+        "Development studies courses",
+        "Project management qualifications",
+        "Research methods training"
+      ],
+      europe: "Public administration roles in Europe can have country-specific citizenship, language and eligibility requirements. International development organisations and NGOs may offer different routes, depending on their recruitment criteria."
     }
-
-};
-
-
-// 5. GET HTML ELEMENTS
-
-const universityCards = document.getElementById("university-cards");
-const degreeGrid = document.getElementById("degree-grid");
-const searchInput = document.getElementById("search-input");
-const universityFilter = document.getElementById("university-filter");
-
-
-// 6. CREATE UNIVERSITY CARDS
-
-function createUniversityCards() {
-
-    if (!universityCards) return;
-
+  };
+  
+  
+  // ============================================
+  // DEGREE PROGRAMME DATABASE
+  // ============================================
+  
+  const degrees = [
+  
+    // UNIVERSITY OF COLOMBO - 8
+  
+    { id: "c1", university: "colombo", title: "BBA Accounting", category: "accounting", description: "Explore accounting, financial reporting and business finance." },
+  
+    { id: "c2", university: "colombo", title: "BBA Business Economics", category: "economics", description: "Explore economics and its application to business decisions." },
+  
+    { id: "c3", university: "colombo", title: "BBA Finance", category: "finance", description: "Explore financial management, investment and financial markets." },
+  
+    { id: "c4", university: "colombo", title: "BBA Hospitality and Leisure Management", category: "hospitality", description: "Explore hospitality, tourism and service management." },
+  
+    { id: "c5", university: "colombo", title: "BBA Human Resource Management", category: "hr", description: "Explore recruitment, employee development and people management." },
+  
+    { id: "c6", university: "colombo", title: "BBA International Business", category: "internationalBusiness", description: "Explore global business, international trade and cross-cultural management." },
+  
+    { id: "c7", university: "colombo", title: "BBA Management and Organization Studies", category: "managementStudies", description: "Explore organisations, leadership and management." },
+  
+    { id: "c8", university: "colombo", title: "BBA Marketing", category: "marketing", description: "Explore branding, customer behaviour and marketing strategy." },
+  
+  
+    // UNIVERSITY OF SRI JAYEWARDENEPURA - 12
+  
+    { id: "s1", university: "sjp", title: "BSc Honours Accounting", category: "accounting", description: "Explore accounting, auditing and financial reporting." },
+  
+    { id: "s2", university: "sjp", title: "BSc Honours Business Administration", category: "business", description: "Explore broad business and organisational management." },
+  
+    { id: "s3", university: "sjp", title: "BSc Honours Business Administration (Business Economics)", category: "economics", description: "Explore economics and business decision-making." },
+  
+    { id: "s4", university: "sjp", title: "BCom Honours", category: "commerce", description: "Explore commerce and a broad range of business disciplines." },
+  
+    { id: "s5", university: "sjp", title: "BSc Honours Operations and Technology Management", category: "operations", description: "Explore operations, technology and process improvement." },
+  
+    { id: "s6", university: "sjp", title: "BSc Honours Entrepreneurship", category: "entrepreneurship", description: "Explore innovation, startups and business development." },
+  
+    { id: "s7", university: "sjp", title: "BSc Honours Estate Management and Valuation", category: "estate", description: "Explore property, real estate and valuation." },
+  
+    { id: "s8", university: "sjp", title: "BSc Honours Finance", category: "finance", description: "Explore financial markets, investment and corporate finance." },
+  
+    { id: "s9", university: "sjp", title: "BSc Honours Human Resource Management", category: "hr", description: "Explore people management and organisational development." },
+  
+    { id: "s10", university: "sjp", title: "BSc Honours Business Information Systems", category: "bis", description: "Explore the connection between business and information technology." },
+  
+    { id: "s11", university: "sjp", title: "BSc Honours Marketing Management", category: "marketing", description: "Explore marketing strategy, branding and consumer behaviour." },
+  
+    { id: "s12", university: "sjp", title: "BSc Honours Management (Public)", category: "publicManagement", description: "Explore public administration and public sector management." },
+  
+  
+    // UNIVERSITY OF KELANIYA - 7
+  
+    { id: "k1", university: "kelaniya", title: "BBM Accountancy", category: "accounting", description: "Explore accounting and financial information for organisations." },
+  
+    { id: "k2", university: "kelaniya", title: "BBM Finance", category: "finance", description: "Explore finance, banking and financial decision-making." },
+  
+    { id: "k3", university: "kelaniya", title: "BBM Human Resource", category: "hr", description: "Explore human resources and people management." },
+  
+    { id: "k4", university: "kelaniya", title: "BBM Marketing", category: "marketing", description: "Explore marketing, customers and brand development." },
+  
+    { id: "k5", university: "kelaniya", title: "BCom Special", category: "commerce", description: "Explore commerce and a broad range of business subjects." },
+  
+    { id: "k6", university: "kelaniya", title: "BCom Special Business Technology", category: "businessTechnology", description: "Explore business processes and technology applications." },
+  
+    { id: "k7", university: "kelaniya", title: "BCom Special Entrepreneurship", category: "entrepreneurship", description: "Explore business creation, innovation and entrepreneurship." }
+  
+  ];
+  
+  
+  // ============================================
+  // DOM ELEMENTS
+  // ============================================
+  
+  const universityCards = document.getElementById("university-cards");
+  const degreeGrid = document.getElementById("degree-grid");
+  const searchInput = document.getElementById("search-input");
+  const universityFilter = document.getElementById("university-filter");
+  const resultsCount = document.getElementById("results-count");
+  const noResults = document.getElementById("no-results");
+  
+  
+  // ============================================
+  // RENDER UNIVERSITY CARDS
+  // ============================================
+  
+  function renderUniversities() {
+  
     universityCards.innerHTML = "";
-
-    Object.keys(universities).forEach(id => {
-
-        const university = universities[id];
-
-        const count = degrees.filter(
-            degree => degree.university === id
-        ).length;
-
-        const card = document.createElement("div");
-
-        card.className = "university-card";
-
-        card.innerHTML = `
-            <div class="university-icon">${university.icon}</div>
-            <h3>${university.name}</h3>
-            <p>${count} programmes</p>
-
-            <button onclick="filterUniversity('${id}')">
-                Explore Programmes
-            </button>
-        `;
-
-        universityCards.appendChild(card);
-
+  
+    Object.entries(universities).forEach(([key, university]) => {
+  
+      const count = degrees.filter(degree => degree.university === key).length;
+  
+      const card = document.createElement("article");
+      card.className = "university-card";
+  
+      card.innerHTML = `
+        <div class="uni-icon">${university.icon}</div>
+        <h3>${university.name}</h3>
+        <p>${university.description}</p>
+        <p><strong>${count} selected programmes</strong></p>
+        <button onclick="filterByUniversity('${key}')">
+          Explore programmes →
+        </button>
+      `;
+  
+      universityCards.appendChild(card);
     });
-
-}
-
-
-// 7. DISPLAY DEGREE CARDS
-
-function renderDegrees() {
-
-    if (!degreeGrid) return;
-
-    degreeGrid.innerHTML = "";
-
-    const searchTerm = searchInput
-        ? searchInput.value.toLowerCase().trim()
-        : "";
-
-    const selectedUniversity = universityFilter
-        ? universityFilter.value
-        : "all";
-
+  }
+  
+  
+  // ============================================
+  // RENDER DEGREE CARDS
+  // ============================================
+  
+  function renderDegrees() {
+  
+    const searchTerm = searchInput.value.toLowerCase().trim();
+    const selectedUniversity = universityFilter.value;
+  
     const filteredDegrees = degrees.filter(degree => {
-
-        const universityName =
-            universities[degree.university].name.toLowerCase();
-
-        const matchesSearch =
-            degree.title.toLowerCase().includes(searchTerm) ||
-            universityName.includes(searchTerm);
-
-        const matchesUniversity =
-            selectedUniversity === "all" ||
-            degree.university === selectedUniversity;
-
-        return matchesSearch && matchesUniversity;
-
+  
+      const category = careerData[degree.category];
+  
+      const searchContent = [
+        degree.title,
+        degree.description,
+        universities[degree.university].name,
+        category.category,
+        ...category.careers,
+        ...category.international,
+        ...category.subjects
+      ].join(" ").toLowerCase();
+  
+      const matchesSearch = searchContent.includes(searchTerm);
+  
+      const matchesUniversity =
+        selectedUniversity === "all" ||
+        degree.university === selectedUniversity;
+  
+      return matchesSearch && matchesUniversity;
     });
-
-    if (filteredDegrees.length === 0) {
-
-        degreeGrid.innerHTML = `
-            <p class="no-results">
-                No programmes found. Try another search.
-            </p>
-        `;
-
-        return;
-    }
-
+  
+    degreeGrid.innerHTML = "";
+  
     filteredDegrees.forEach(degree => {
-
-        const university = universities[degree.university];
-
-        const card = document.createElement("div");
-
-        card.className = "degree-card";
-
-        card.innerHTML = `
-            <span class="degree-university">
-                ${university.short}
-            </span>
-
-            <h3>${degree.title}</h3>
-
-            <p>${university.name}</p>
-
-            <button onclick="showDegree('${degree.id}')">
-                View Details →
-            </button>
-        `;
-
-        degreeGrid.appendChild(card);
-
+  
+      const university = universities[degree.university];
+  
+      const card = document.createElement("article");
+      card.className = "degree-card";
+  
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("aria-label", `View details for ${degree.title}`);
+  
+      card.innerHTML = `
+        <div class="degree-university">${university.name}</div>
+        <h3>${degree.title}</h3>
+        <p>${degree.description}</p>
+        <div class="card-bottom">
+          <span>${careerData[degree.category].category}</span>
+          <span class="card-arrow">↗</span>
+        </div>
+      `;
+  
+      card.addEventListener("click", () => showDegree(degree.id));
+  
+      card.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          showDegree(degree.id);
+        }
+      });
+  
+      degreeGrid.appendChild(card);
     });
-
-}
-
-
-// 8. FILTER BY UNIVERSITY
-
-function filterUniversity(id) {
-
-    if (universityFilter) {
-        universityFilter.value = id;
-    }
-
+  
+    resultsCount.textContent =
+      `${filteredDegrees.length} programme${filteredDegrees.length === 1 ? "" : "s"} found`;
+  
+    noResults.hidden = filteredDegrees.length !== 0;
+  }
+  
+  
+  // ============================================
+  // UNIVERSITY FILTER BUTTON
+  // ============================================
+  
+  function filterByUniversity(universityKey) {
+  
+    universityFilter.value = universityKey;
+    searchInput.value = "";
+  
     renderDegrees();
-
-    const section = document.getElementById("degrees");
-
-    if (section) {
-        section.scrollIntoView({
-            behavior: "smooth"
-        });
-    }
-
-}
-
-
-// 9. DISPLAY DEGREE DETAILS
-
-function showDegree(id) {
-
-    const degree = degrees.find(item => item.id === id);
-
-    if (!degree) return;
-
-    const university = universities[degree.university];
-
-    const category = getCategory(degree.title);
-
-    const info =
-        categoryInfo[category] ||
-        categoryInfo["Management Studies"];
-
-    const detailPage = document.getElementById("degree-details");
-    const mainContent = document.getElementById("main-content");
-
-    if (!detailPage || !mainContent) return;
-
-    // Show details page
-
-    mainContent.style.display = "none";
-    detailPage.style.display = "block";
-
-    // Basic information
-
-    document.getElementById("detail-university").textContent =
-        university.name;
-
-    document.getElementById("detail-title").textContent =
-        degree.title;
-
-    document.getElementById("detail-intro").textContent =
-        info.intro;
-
-    document.getElementById("detail-overview").textContent =
-        info.overview;
-
-
-    // Duration and study structure
-
-    document.getElementById("detail-duration").textContent =
-        university.duration;
-
-    document.getElementById("detail-structure").textContent =
-        university.structure;
-
-
-    // Entry requirements
-
-    document.getElementById("detail-entry").textContent =
-        "Admission is subject to the current UGC admission handbook and university selection criteria. Check the latest official requirements.";
-
-
-    // Lists
-
-    fillList("detail-subjects", info.subjects);
-    fillList("detail-skills", info.skills);
-    fillList("detail-careers", info.careers);
-    fillList("detail-further", info.further);
-
-
-    // Official university link
-
-    const officialLink =
-        document.getElementById("detail-official-link");
-
-    if (officialLink) {
-
-        officialLink.href = university.faculty;
-        officialLink.textContent =
-            "Visit " + university.name + " Official Faculty Website →";
-
-        officialLink.style.display = "inline-block";
-
-    }
-
-
-    // Scroll to top
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+  
+    document.getElementById("degrees").scrollIntoView({
+      behavior: "smooth"
     });
-
-}
-
-
-// 10. FILL LISTS
-
-function fillList(elementId, items) {
-
+  }
+  
+  
+  // ============================================
+  // HELPER: FILL A LIST
+  // ============================================
+  
+  function fillList(elementId, items) {
+  
     const element = document.getElementById(elementId);
-
-    if (!element) return;
-
+  
     element.innerHTML = "";
-
+  
     items.forEach(item => {
-
-        const li = document.createElement("li");
-
-        li.textContent = item;
-
-        element.appendChild(li);
-
+  
+      const li = document.createElement("li");
+      li.textContent = item;
+  
+      element.appendChild(li);
     });
-
-}
-
-
-// 11. CLOSE DEGREE DETAILS
-
-function closeDegree() {
-
-    const detailPage = document.getElementById("degree-details");
-    const mainContent = document.getElementById("main-content");
-
-    if (!detailPage || !mainContent) return;
-
-    detailPage.style.display = "none";
-    mainContent.style.display = "block";
-
+  }
+  
+  
+  // ============================================
+  // SHOW DEGREE DETAILS
+  // ============================================
+  
+  function showDegree(degreeId) {
+  
+    const degree = degrees.find(item => item.id === degreeId);
+  
+    if (!degree) return;
+  
+    const university = universities[degree.university];
+    const info = careerData[degree.category];
+  
+    document.getElementById("home-page").hidden = true;
+    document.getElementById("degree-details").hidden = false;
+  
+    document.getElementById("detail-university").textContent =
+      university.name;
+  
+    document.getElementById("detail-title").textContent =
+      degree.title;
+  
+    document.getElementById("detail-intro").textContent =
+      info.intro;
+  
+    document.getElementById("detail-category").textContent =
+      info.category;
+  
+    document.getElementById("detail-duration").textContent =
+      "Check current programme handbook";
+  
+    document.getElementById("detail-overview").textContent =
+      info.overview;
+  
+    document.getElementById("detail-europe").textContent =
+      info.europe;
+  
+    document.getElementById("detail-entry").textContent =
+      "Admission requirements, subject combinations, minimum results and selection criteria may change. Refer to the latest University Grants Commission admissions handbook and the relevant university's official programme information.";
+  
+    document.getElementById("detail-duration-note").textContent =
+      "The duration may differ between programmes and academic years. Check the latest official degree handbook or programme regulations.";
+  
+    document.getElementById("detail-official-link").href =
+      university.website;
+  
+    fillList("detail-subjects", info.subjects);
+    fillList("detail-careers", info.careers);
+    fillList("detail-international", info.international);
+    fillList("detail-skills", info.skills);
+    fillList("detail-qualifications", info.qualifications);
+  
     window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+      top: 0,
+      behavior: "smooth"
     });
-
-}
-
-
-// 12. GO TO HOME
-
-function goHome() {
-
-    closeDegree();
-
-    if (universityFilter) {
-        universityFilter.value = "all";
-    }
-
-    if (searchInput) {
-        searchInput.value = "";
-    }
-
-    renderDegrees();
-
-}
-
-
-// 13. EVENT LISTENERS
-
-if (searchInput) {
-    searchInput.addEventListener("input", renderDegrees);
-}
-
-if (universityFilter) {
-    universityFilter.addEventListener("change", renderDegrees);
-}
-
-
-// 14. INITIALIZE WEBSITE
-
-createUniversityCards();
-renderDegrees();
+  }
+  
+  
+  // ============================================
+  // CLOSE DEGREE DETAILS
+  // ============================================
+  
+  function closeDegree() {
+  
+    document.getElementById("degree-details").hidden = true;
+    document.getElementById("home-page").hidden = false;
+  
+    window.scrollTo({
+      top: document.getElementById("degrees").offsetTop - 75,
+      behavior: "smooth"
+    });
+  }
+  
+  
+  // ============================================
+  // GO HOME
+  // ============================================
+  
+  function goHome() {
+  
+    document.getElementById("degree-details").hidden = true;
+    document.getElementById("home-page").hidden = false;
+  
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+  
+  
+  // ============================================
+  // SEARCH AND FILTER EVENTS
+  // ============================================
+  
+  searchInput.addEventListener("input", renderDegrees);
+  
+  universityFilter.addEventListener("change", renderDegrees);
+  
+  
+  // ============================================
+  // MOBILE NAVIGATION
+  // ============================================
+  
+  const mobileMenu = document.getElementById("mobile-menu");
+  const navLinks = document.querySelector(".nav-links");
+  
+  mobileMenu.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+  });
+  
+  navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+    });
+  });
+  
+  
+  // ============================================
+  // INITIALISE WEBSITE
+  // ============================================
+  
+  renderUniversities();
+  renderDegrees();
+  
+  console.log("DegreeGuide loaded successfully.");
+  console.log("Total degree programmes:", degrees.length);
